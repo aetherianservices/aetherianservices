@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aetherian Services | Tech support that fixes it</title>
+<meta name="description" content="Aetherian Services is a tech support company for homes and small businesses. Remote and on-site help, managed IT, and security.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mist:#EDF2F8; --paper:#FFFFFF; --ink:#13203A; --muted:#55627A;
+  --cobalt:#2B55F5; --cobalt-dark:#1B3BC2; --sun:#FFB52E; --line:#CFD9E8; --ok:#14804A;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--mist);line-height:1.6;font-size:1.0625rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,6vw,4.4rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+p.lead{font-size:1.2rem;color:var(--muted);max-width:52ch}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(237,242,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.3rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark{width:26px;height:26px;border-radius:50%;border:3px solid var(--cobalt);position:relative}
+.mark::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--sun);right:-4px;top:-3px}
+nav ul{display:flex;gap:28px;list-style:none;padding:0;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--cobalt)}
+.btn{display:inline-block;background:var(--cobalt);color:#fff;font-weight:600;padding:14px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600;transition:background .15s}
+.btn:hover{background:var(--cobalt-dark);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{padding:96px 0 104px}
+.hero .wrap{max-width:900px}
+.hero h1{margin-bottom:22px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.fine{margin-top:18px;font-size:.95rem;color:var(--muted)}
+
+/* sections */
+section{padding:84px 0}
+.band{background:var(--paper);border-block:1px solid var(--line)}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head p{color:var(--muted);margin-top:12px}
+
+/* services: ruled list, not cards */
+.services{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.svc{padding:26px 0;border-top:2px solid var(--ink)}
+.svc p{color:var(--muted);margin-top:8px}
+.svc small{display:block;margin-top:12px;font-weight:600;color:var(--cobalt)}
+
+/* process: genuine sequence */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;padding:0;counter-reset:s}
+.process li{counter-increment:s;position:relative;padding-top:56px}
+.process li::before{content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700}
+.process li::after{content:"";position:absolute;top:19px;left:52px;right:-16px;height:2px;background:var(--line)}
+.process li:last-child::after{display:none}
+.process p{color:var(--muted);margin-top:6px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column}
+.plan.pick{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan.pick .price small,.plan.pick li{color:#C9D3E8}
+.price{font-family:var(--display);font-size:2.6rem;font-weight:800;margin:10px 0 4px}
+.price small{font-family:var(--body);font-size:1rem;font-weight:400;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:18px 0 28px;display:grid;gap:10px;flex:1}
+.plan li{padding-left:26px;position:relative;color:var(--muted)}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--cobalt);font-weight:700}
+.plan.pick li::before{color:var(--sun)}
+.plan .btn{text-align:center}
+.plan.pick .btn{background:var(--sun);color:var(--ink)}
+.plan.pick .btn:hover{background:#FFC55A;color:var(--ink)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.contact dl{margin-top:28px;display:grid;gap:14px}
+.contact dt{font-weight:600}
+.contact dd{color:var(--muted)}
+form{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:30px;display:grid;gap:16px}
+label{font-weight:600;font-size:.95rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--mist);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--cobalt);outline-offset:1px;border-color:var(--cobalt)}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#sent{display:none;color:var(--ok);font-weight:600}
+
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .contact,.services,.plans{grid-template-columns:1fr}
+  .process{grid-template-columns:1fr 1fr}
+  .process li::after{display:none}
+  nav ul li:not(:last-child){display:none}
+  .row{grid-template-columns:1fr}
+}
+@media (max-width:480px){.process{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Aetherian Services</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a class="btn" href="#contact">Get help</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Tech trouble, handled by a real person.</h1>
+        <p class="lead">Aetherian Services keeps computers, networks, and accounts running for households and small businesses. Call, chat, or book a visit. We stay on it until it works.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Request support</a>
+          <a class="btn alt" href="#plans">See plans</a>
+        </div>
+        <p class="fine">Most remote issues are fixed in the first session.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="services" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What we fix and look after</h2>
+        <p>One team for the everyday problems and the ongoing upkeep.</p>
+      </div>
+      <div class="services">
+        <div class="svc"><h3>Remote support</h3><p>Slow computers, printer errors, email problems, software installs. We connect securely and fix it while you watch.</p><small>Usually same day</small></div>
+        <div class="svc"><h3>On-site visits</h3><p>Setting up new hardware, running cables, replacing parts, and anything that needs hands in the room.</p><small>Scheduled within 48 hours</small></div>
+        <div class="svc"><h3>Managed IT for small teams</h3><p>Updates, backups, user accounts, and monitoring handled in the background so your staff can work.</p><small>Monthly plan</small></div>
+        <div class="svc"><h3>Security and recovery</h3><p>Malware cleanup, password and two-factor setup, phishing checks, and recovering files after a failure.</p><small>Priority response</small></div>
+        <div class="svc"><h3>Network and Wi-Fi</h3><p>Routers, mesh systems, VPNs, and dead zones. We test coverage before we leave.</p><small>Home and office</small></div>
+        <div class="svc"><h3>Cloud and email migration</h3><p>Moving to Microsoft 365 or Google Workspace without losing mail, files, or calendars.</p><small>Fixed-price projects</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head"><h2>How a request goes</h2></div>
+      <ol class="process">
+        <li><h3>Tell us what’s wrong</h3><p>Use the form or call. Plain language is fine.</p></li>
+        <li><h3>We reply fast</h3><p>A technician contacts you and confirms the plan and any cost.</p></li>
+        <li><h3>We fix it</h3><p>Remotely when possible, on-site when needed.</p></li>
+        <li><h3>We check in</h3><p>You get a short summary and a follow-up to make sure it stayed fixed.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plans" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Pick how you want support</h2>
+        <p>Sample pricing. Adjust to match your rates.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Pay as you go</h3>
+          <div class="price">$75<small> / hour</small></div>
+          <ul><li>Remote or on-site help</li><li>No contract</li><li>Billed in 15-minute steps</li></ul>
+          <a class="btn alt" href="#contact">Book a session</a>
+        </div>
+        <div class="plan pick">
+          <h3>Household</h3>
+          <div class="price">$150<small> / month</small></div>
+          <ul><li>Unlimited remote support</li><li>Security and backup checks</li><li>Up to 5 devices</li><li>Discounted on-site visits</li></ul>
+          <a class="btn" href="#contact">Start Household</a>
+        </div>
+        <div class="plan">
+          <h3>Small business</h3>
+          <div class="price">$250<small> / user / month</small></div>
+          <ul><li>Priority support for your team</li><li>Monitoring, patching, backups</li><li>Account and device management</li><li>Quarterly IT review</li></ul>
+          <a class="btn alt" href="#contact">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2>Tell us what you need</h2>
+        <p class="lead" style="margin-top:12px">We’ll reply the same business day.</p>
+        <dl>
+          <div><dt>Phone</dt><dd><a href="tel:+13035550123">(303) 555-0123</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:help@aetherianservices.com">help@aetherianservices.com</a></dd></div>
+          <div><dt>Hours</dt><dd>Monday to Friday, 8am to 6pm.</dd></div>
+        </dl>
+      </div>
+      <form id="form" novalidate>
+        <div class="row">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <label>Type of help
+          <select name="type">
+            <option>Computer or software problem</option>
+            <option>Network or Wi-Fi</option>
+            <option>Security concern</option>
+            <option>Managed IT for my business</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>What’s happening?<textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Send request</button>
+        <p id="sent" role="status">Thanks. Your request was sent and we’ll be in touch shortly.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Aetherian Services LLC. All rights reserved.</span>
+    <span>Remote and on-site tech support</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// Replace this handler with your form service or backend.
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,ok=true;
+  [].forEach.call(f.querySelectorAll('[required]'),function(el){
+    if(!el.value.trim()){ok=false;el.style.borderColor='#C62828'}else{el.style.borderColor=''}
+  });
+  if(!ok){f.querySelector('[required]').focus();return}
+  document.getElementById('sent').style.display='block';
+  f.reset();
+});
+</script>
+</body>
+</html>
