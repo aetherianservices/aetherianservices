@@ -250,7 +250,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <div class="sec-head"><h2>Frequently asked questions</h2></div>
       <div class="faq">
-        <details><summary>What kinds of problems do you fix?</summary><p>Slow computers, printer and email problems, Wi-Fi dead zones, malware,, new device setup, and more. If it plugs in or connects to the internet, ask me.</p></details>
+        <details><summary>What kinds of problems do you fix?</summary><p>Slow computers, printer and email problems, Wi-Fi dead zones, malware, new device setup, and more. If it plugs in or connects to the internet, ask me.</p></details>
         <details><summary>Do you work remotely or in person?</summary><p>Both. Many issues can be fixed remotely, often the same day. For anything that needs hands on the equipment, I schedule an on-site visit in Phoenix.</p></details>
         <details><summary>Is remote support safe?</summary><p>Remote sessions use TeamViewer. You start the session by sharing a one-time ID and password with me, you can watch everything I do on your screen, and you can end the session at any time.</p></details>
         <details><summary>What devices and systems do you support?</summary><p>Windows, Linux, Mac, iOS (iPhone and iPad), and Android.</p></details>
@@ -273,26 +273,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <div><dt>Email</dt><dd><a href="mailto:aetherianservices@gmail.com">aetherianservices@gmail.com</a></dd></div>
         </dl>
       </div>
-      <form id="form" action="https://formspree.io/f/xnpvzoey" method="POST">
-        <input type="hidden" name="_subject" value="New support request from aetherianservices website">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <form id="form" action="https://desk.zoho.com/support/WebToCase" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="xnQsjsdp" value="edbsn9f3a7fb0b715fcf9263ae9f373006e19">
+        <input type="hidden" name="xmIwtLD" value="edbsn40664308f88030fd7bb0916ce93af72897611754e6918fe458b3b77f496179fd">
+        <input type="hidden" name="xJdfEaS" value="">
+        <input type="hidden" name="actionType" value="Q2FzZXM=">
+        <input type="hidden" name="returnURL" value="https://aetherianservices.com/?ticket=sent#contact">
+        <input type="hidden" name="First Name" value="">
+        <input type="hidden" name="Contact Name" value="">
+        <input type="hidden" name="Subject" value="">
         <div class="row">
-          <label>Name<input name="name" required autocomplete="name"></label>
-          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Name<input id="fullname" maxlength="120" required autocomplete="name"></label>
+          <label>Email<input type="email" name="Email" maxlength="120" required autocomplete="email"></label>
         </div>
-        <label>Type of help
-          <select name="type">
-            <option>Computer or software problem</option>
-            <option>Network or Wi-Fi</option>
-            <option>Security concern</option>
-            <option>Managed IT for my business</option>
-            <option>Something else</option>
-          </select>
-        </label>
-        <label>What’s happening?<textarea name="message" required></textarea></label>
+        <div class="row">
+          <label>Phone (optional)<input type="tel" name="Phone" maxlength="120" autocomplete="tel"></label>
+          <label>Type of help
+            <select id="type">
+              <option>Computer or software problem</option>
+              <option>Network or Wi-Fi</option>
+              <option>Security concern</option>
+              <option>Managed IT for my business</option>
+              <option>Something else</option>
+            </select>
+          </label>
+        </div>
+        <label>What’s happening?<textarea name="Description" maxlength="3000" required></textarea></label>
         <button class="btn" type="submit" id="send">Send request</button>
         <p id="sent" role="status">Thanks. Your request was sent and we’ll be in touch shortly.</p>
-        <p id="err" role="alert">Your request was lost to the aether. Please try again or email us directly.</p>
       </form>
     </div>
   </section>
@@ -308,27 +316,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-// Sends the form to Formspree without leaving the page.
+// Creates a Zoho Desk ticket. After a successful submit, Zoho sends the visitor back here with ?ticket=sent.
 (function(){
   var form=document.getElementById('form'),
       btn=document.getElementById('send'),
-      ok=document.getElementById('sent'),
-      err=document.getElementById('err');
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    ok.style.display='none';err.style.display='none';
+      ok=document.getElementById('sent');
+  form.addEventListener('submit',function(){
+    var full=document.getElementById('fullname').value.trim().replace(/\s+/g,' '),
+        type=document.getElementById('type').value,
+        parts=full.split(' '),
+        first=parts.length>1?parts.shift():'';
+    form.elements['First Name'].value=first;
+    form.elements['Contact Name'].value=parts.join(' ');
+    form.elements['Subject'].value=(type+' - '+full).slice(0,255);
     btn.disabled=true;btn.textContent='Sending…';
-    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
-      .then(function(r){
-        if(r.ok){ok.style.display='block';form.reset();}
-        else{return r.json().then(function(d){
-          err.textContent=(d&&d.errors&&d.errors.length)?d.errors.map(function(x){return x.message}).join(' '):err.textContent;
-          err.style.display='block';
-        },function(){err.style.display='block'});}
-      })
-      .catch(function(){err.style.display='block'})
-      .finally(function(){btn.disabled=false;btn.textContent='Send request'});
   });
+  window.addEventListener('pageshow',function(){btn.disabled=false;btn.textContent='Send request'});
+  if(/[?&]ticket=sent\b/.test(location.search)){
+    ok.style.display='block';
+    history.replaceState(null,'',location.pathname+'#contact');
+    document.getElementById('contact').scrollIntoView();
+  }
 })();
 </script>
 </body>
