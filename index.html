@@ -115,6 +115,14 @@ input,select,textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--li
 input:focus,select:focus,textarea:focus{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
 textarea{min-height:110px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.capt{font-weight:600;font-size:.95rem}
+.cap{display:grid;gap:10px}
+.cap-box{display:flex;gap:14px;align-items:center;flex-wrap:wrap;min-height:56px}
+.cap-box img{display:none;border:1.5px solid var(--line);border-radius:10px;background:#fff;max-width:100%;height:auto}
+.cap-box .ph{color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--teal);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;padding:0}
+#caperr{display:none;color:#C62828;font-weight:600}
+.capnote{color:var(--muted);font-size:.9rem}
 #sent,#err{display:none;font-weight:600}
 #sent{color:var(--ok)}
 #err{color:#C62828}
@@ -282,6 +290,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <input type="hidden" name="First Name" value="">
         <input type="hidden" name="Contact Name" value="">
         <input type="hidden" name="Subject" value="">
+        <input type="hidden" name="zsCaptchaSrc" value="">
         <div class="row">
           <label>Name<input id="fullname" maxlength="120" required autocomplete="name"></label>
           <label>Email<input type="email" name="Email" maxlength="120" required autocomplete="email"></label>
@@ -299,6 +308,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           </label>
         </div>
         <label>What’s happening?<textarea name="Description" maxlength="3000" required></textarea></label>
+        <div class="cap">
+          <span class="capt">Security check</span>
+          <div class="cap-box">
+            <span class="ph" id="capph">Loading…</span>
+            <img id="capimg" alt="Security code image" width="200">
+            <button type="button" class="linkbtn" id="caprefresh">Refresh</button>
+          </div>
+          <label>Type the characters you see<input name="zsWebFormCaptchaWord" autocomplete="off" required></label>
+          <p class="capnote">Can’t read it? Click Refresh, or call 602-465-2695.</p>
+          <p id="caperr" role="alert">The security code didn’t load. Click Refresh and try again, or call 602-465-2695.</p>
+        </div>
         <button class="btn" type="submit" id="send">Send request</button>
         <p id="sent" role="status">Thanks. Your request was sent and we’ll be in touch shortly.</p>
       </form>
@@ -321,7 +341,36 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   var form=document.getElementById('form'),
       btn=document.getElementById('send'),
       ok=document.getElementById('sent');
-  form.addEventListener('submit',function(){
+  var img=document.getElementById('capimg'),
+      ph=document.getElementById('capph'),
+      capErr=document.getElementById('caperr'),
+      word=form.elements['zsWebFormCaptchaWord'],
+      digest=form.elements['xJdfEaS'];
+  function capFail(){ph.textContent='The code couldn’t load.';ph.style.display='';img.style.display='none';digest.value=''}
+  function loadCaptcha(){
+    capErr.style.display='none';ph.textContent='Loading…';ph.style.display='';
+    img.style.display='none';digest.value='';word.value='';
+    var x=new XMLHttpRequest();
+    x.open('GET','https://desk.zoho.com/support/GenerateCaptcha?action=getNewCaptcha&_='+Date.now(),true);
+    x.onreadystatechange=function(){
+      if(x.readyState!==4)return;
+      if(x.status!==200){capFail();return}
+      try{
+        var r=JSON.parse(x.responseText);
+        img.onload=function(){ph.style.display='none';img.style.display='block'};
+        img.onerror=capFail;
+        digest.value=r.captchaDigest;img.src=r.captchaUrl;
+      }catch(e){capFail()}
+    };
+    x.send();
+  }
+  document.getElementById('caprefresh').addEventListener('click',loadCaptcha);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();loadCaptcha()}},{rootMargin:'300px'});
+    io.observe(form);
+  }else{loadCaptcha()}
+  form.addEventListener('submit',function(e){
+    if(!digest.value){e.preventDefault();loadCaptcha();capErr.style.display='block';return}
     var full=document.getElementById('fullname').value.trim().replace(/\s+/g,' '),
         type=document.getElementById('type').value,
         parts=full.split(' '),
@@ -331,7 +380,10 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     form.elements['Subject'].value=(type+' - '+full).slice(0,255);
     btn.disabled=true;btn.textContent='Sending…';
   });
-  window.addEventListener('pageshow',function(){btn.disabled=false;btn.textContent='Send request'});
+  window.addEventListener('pageshow',function(e){
+    btn.disabled=false;btn.textContent='Send request';
+    if(e.persisted||word.value)loadCaptcha();
+  });
   if(/[?&]ticket=sent\b/.test(location.search)){
     ok.style.display='block';
     history.replaceState(null,'',location.pathname+'#contact');
